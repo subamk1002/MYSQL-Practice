@@ -14,8 +14,7 @@
 |         8 | Varsha   | Female |   20 | B     |        75 |           79 |           81 |
 |         9 | Tara     | Female |   21 | A     |        89 |           90 |           88 |
 |        10 | Maha     | Female |   20 | B     |        78 |           80 |           75 |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
-10 rows in set (0.00 sec)
++-----------+----------+--------+------+-------+-----------+--------------+--------------
 
 #Average score in each subject
 
@@ -25,7 +24,6 @@ SELECT AVG(MathScore) FROM students;
 +----------------+
 |        81.0000 |
 +----------------+
-1 row in set (0.00 sec)
 
 SELECT AVG(ScienceScore) FROM students;
 +-------------------+
@@ -33,7 +31,6 @@ SELECT AVG(ScienceScore) FROM students;
 +-------------------+
 |           81.2000 |
 +-------------------+
-1 row in set (0.00 sec)
 
 SELECT AVG(EnglishScore) FROM students;
 +-------------------+
@@ -41,7 +38,6 @@ SELECT AVG(EnglishScore) FROM students;
 +-------------------+
 |           78.3000 |
 +-------------------+
-1 row in set (0.00 sec)
 
 #Top performer (highest total score)
 
@@ -54,7 +50,6 @@ SELECT AVG(EnglishScore) FROM students;
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
 |         1 | Praveena | Female |   20 | A     |        94 |           92 |           89 |        275 |
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
-1 row in set (0.00 sec)
 
 #Count students per grade
 
@@ -68,7 +63,6 @@ SELECT AVG(EnglishScore) FROM students;
 | B     |        4 |
 | C     |        1 |
 +-------+----------+
-3 rows in set (0.00 sec)
 
 #Avg score by gender
 
@@ -84,7 +78,6 @@ SELECT AVG(EnglishScore) FROM students;
 | Female |      82.0000 |        85.0000 |        83.0000 |
 | Male   |      79.5000 |        75.5000 |        71.2500 |
 +--------+--------------+----------------+----------------+
-2 rows in set (0.03 sec)
 
 #student with math>80
 
@@ -99,7 +92,6 @@ SELECT AVG(EnglishScore) FROM students;
 |         7 | Dhanya   | Female |   21 | A     |        89 |           91 |           92 |
 |         9 | Tara     | Female |   21 | A     |        89 |           90 |           88 |
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+
-5 rows in set (0.00 sec)
 
 #update a student's grade
 
