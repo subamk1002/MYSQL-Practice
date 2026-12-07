@@ -1,6 +1,6 @@
 #Show all student details
 
-mysql> SELECT * FROM students;
+ SELECT * FROM students;
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+
 | StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+
@@ -19,8 +19,7 @@ mysql> SELECT * FROM students;
 
 #Average score in each subject
 
-mysql> SELECT AVG(MathScore)
-    -> FROM students;
+SELECT AVG(MathScore) FROM students;
 +----------------+
 | AVG(MathScore) |
 +----------------+
@@ -28,8 +27,7 @@ mysql> SELECT AVG(MathScore)
 +----------------+
 1 row in set (0.00 sec)
 
-mysql> SELECT AVG(ScienceScore)
-    -> FROM students;
+SELECT AVG(ScienceScore) FROM students;
 +-------------------+
 | AVG(ScienceScore) |
 +-------------------+
@@ -37,8 +35,7 @@ mysql> SELECT AVG(ScienceScore)
 +-------------------+
 1 row in set (0.00 sec)
 
-mysql> SELECT AVG(EnglishScore)
-    -> FROM students;
+SELECT AVG(EnglishScore) FROM students;
 +-------------------+
 | AVG(EnglishScore) |
 +-------------------+
@@ -48,11 +45,10 @@ mysql> SELECT AVG(EnglishScore)
 
 #Top performer (highest total score)
 
- SELECT *,
-    ->        (MathScore + ScienceScore + EnglishScore) AS TotalScore
-    -> FROM students
-    -> ORDER BY TotalScore DESC
-    -> LIMIT 1;
+ SELECT *, (MathScore + ScienceScore + EnglishScore) AS TotalScore
+     FROM students
+     ORDER BY TotalScore DESC
+     LIMIT 1;
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
 | StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore | TotalScore |
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
@@ -62,9 +58,9 @@ mysql> SELECT AVG(EnglishScore)
 
 #Count students per grade
 
-mysql> SELECT Grade, COUNT(*)
-    -> FROM students
-    -> GROUP BY Grade;
+ SELECT Grade, COUNT(*)
+     FROM students
+     GROUP BY Grade;
 +-------+----------+
 | Grade | COUNT(*) |
 +-------+----------+
@@ -76,12 +72,12 @@ mysql> SELECT Grade, COUNT(*)
 
 #Avg score by gender
 
-mysql> SELECT Gender,
-    ->        AVG(MathScore) AS AverageMaths,
-    ->        AVG(ScienceScore) AS AverageScience,
-    ->        AVG(EnglishScore) AS AverageEnglish
-    -> FROM students
-    -> GROUP BY Gender;
+ SELECT Gender,
+           AVG(MathScore) AS AverageMaths,
+           AVG(ScienceScore) AS AverageScience,
+           AVG(EnglishScore) AS AverageEnglish
+           FROM students
+           GROUP BY Gender;
 +--------+--------------+----------------+----------------+
 | Gender | AverageMaths | AverageScience | AverageEnglish |
 +--------+--------------+----------------+----------------+
@@ -92,9 +88,8 @@ mysql> SELECT Gender,
 
 #student with math>80
 
-mysql> SELECT *
-    -> FROM students
-    -> WHERE MathScore > 80;
+    SELECT * FROM students
+       WHERE MathScore > 80;
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+
 | StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
 +-----------+----------+--------+------+-------+-----------+--------------+--------------+
@@ -108,14 +103,10 @@ mysql> SELECT *
 
 #update a student's grade
 
-mysql> UPDATE students SET Grade = 'A' WHERE Name = 'Jagan';
-Query OK, 0 rows affected (0.00 sec)
-Rows matched: 1  Changed: 0  Warnings: 0
-
-mysql> SELECT * FROM students WHERE Name = 'Jagan';
+  UPDATE students SET Grade = 'A' WHERE Name = 'Jagan';
+  SELECT * FROM students WHERE Name = 'Jagan';
 +-----------+-------+--------+------+-------+-----------+--------------+--------------+
 | StudentID | Name  | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
 +-----------+-------+--------+------+-------+-----------+--------------+--------------+
 |         6 | Jagan | Male   |   20 | A     |        55 |           61 |           57 |
 +-----------+-------+--------+------+-------+-----------+--------------+--------------+
-1 row in set (0.00 sec)
