@@ -1,104 +1,35 @@
 #Show all student details
-
  SELECT * FROM students;
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
-| StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
-|         1 | Praveena | Female |   20 | A     |        94 |           92 |           89 |
-|         2 | Hari     | Male   |   20 | A     |        95 |           86 |           91 |
-|         3 | Ayaan    | Male   |   23 | A     |        97 |           81 |           70 |
-|         4 | Kavya    | Female |   19 | B     |        67 |           78 |           73 |
-|         5 | Yogesh   | Male   |   21 | B     |        71 |           74 |           67 |
-|         6 | Jagan    | Male   |   20 | C     |        55 |           61 |           57 |
-|         7 | Dhanya   | Female |   21 | A     |        89 |           91 |           92 |
-|         8 | Varsha   | Female |   20 | B     |        75 |           79 |           81 |
-|         9 | Tara     | Female |   21 | A     |        89 |           90 |           88 |
-|        10 | Maha     | Female |   20 | B     |        78 |           80 |           75 |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------
 
 #Average score in each subject
-
 SELECT AVG(MathScore) FROM students;
-+----------------+
-| AVG(MathScore) |
-+----------------+
-|        81.0000 |
-+----------------+
-
 SELECT AVG(ScienceScore) FROM students;
-+-------------------+
-| AVG(ScienceScore) |
-+-------------------+
-|           81.2000 |
-+-------------------+
-
 SELECT AVG(EnglishScore) FROM students;
-+-------------------+
-| AVG(EnglishScore) |
-+-------------------+
-|           78.3000 |
-+-------------------+
 
 #Top performer (highest total score)
-
  SELECT *, (MathScore + ScienceScore + EnglishScore) AS TotalScore
      FROM students
      ORDER BY TotalScore DESC
      LIMIT 1;
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
-| StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore | TotalScore |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
-|         1 | Praveena | Female |   20 | A     |        94 |           92 |           89 |        275 |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+------------+
 
 #Count students per grade
-
  SELECT Grade, COUNT(*)
      FROM students
      GROUP BY Grade;
-+-------+----------+
-| Grade | COUNT(*) |
-+-------+----------+
-| A     |        5 |
-| B     |        4 |
-| C     |        1 |
-+-------+----------+
 
 #Avg score by gender
-
  SELECT Gender,
            AVG(MathScore) AS AverageMaths,
            AVG(ScienceScore) AS AverageScience,
            AVG(EnglishScore) AS AverageEnglish
            FROM students
            GROUP BY Gender;
-+--------+--------------+----------------+----------------+
-| Gender | AverageMaths | AverageScience | AverageEnglish |
-+--------+--------------+----------------+----------------+
-| Female |      82.0000 |        85.0000 |        83.0000 |
-| Male   |      79.5000 |        75.5000 |        71.2500 |
-+--------+--------------+----------------+----------------+
 
 #student with math>80
-
     SELECT * FROM students
        WHERE MathScore > 80;
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
-| StudentID | Name     | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
-|         1 | Praveena | Female |   20 | A     |        94 |           92 |           89 |
-|         2 | Hari     | Male   |   20 | A     |        95 |           86 |           91 |
-|         3 | Ayaan    | Male   |   23 | A     |        97 |           81 |           70 |
-|         7 | Dhanya   | Female |   21 | A     |        89 |           91 |           92 |
-|         9 | Tara     | Female |   21 | A     |        89 |           90 |           88 |
-+-----------+----------+--------+------+-------+-----------+--------------+--------------+
 
 #update a student's grade
 
   UPDATE students SET Grade = 'A' WHERE Name = 'Jagan';
   SELECT * FROM students WHERE Name = 'Jagan';
-+-----------+-------+--------+------+-------+-----------+--------------+--------------+
-| StudentID | Name  | Gender | Age  | Grade | MathScore | ScienceScore | EnglishScore |
-+-----------+-------+--------+------+-------+-----------+--------------+--------------+
-|         6 | Jagan | Male   |   20 | A     |        55 |           61 |           57 |
-+-----------+-------+--------+------+-------+-----------+--------------+--------------+
